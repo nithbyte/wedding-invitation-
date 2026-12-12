@@ -10,7 +10,7 @@ export default function Petals({ count = 14 }: { count?: number }) {
         return (
           <span key={i} className="petal"
             style={{ left: `${left}%`, width: size, height: size * 0.8,
-              animationDuration: `${dur}s, ${3 + (i % 3)}s`, animationDelay: `${delay}s, ${delay}s` }} />
+              animationDuration: `${dur}s`, animationDelay: `${delay}s` }} />
         );
       })}
     </div>
