@@ -691,6 +691,45 @@ section { position: relative; padding: 72px 28px; text-align: center; }
 }
 .date-cell.big { font-size: 38px; padding: 10px 12px; color: var(--rose); letter-spacing: 0; }
 .datestrip .label { color: var(--lavender-ink); }
+.cal-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.cal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lavender-ink);
+  text-decoration: none;
+  padding: 12px 22px;
+  border: 1px solid color-mix(in srgb, var(--lavender-ink) 38%, transparent);
+  border-radius: 40px;
+  background: color-mix(in srgb, var(--ivory) 88%, transparent);
+  box-shadow: var(--shadow-soft);
+  transition: background-color 0.3s var(--ease-out), transform 0.2s;
+}
+.cal-btn:hover { background: var(--ivory); }
+.cal-btn:active { transform: scale(0.97); }
+.cal-ics {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lavender-ink);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--lavender-ink) 40%, transparent);
+  padding-bottom: 2px;
+  transition: opacity 0.25s;
+}
+.cal-ics:hover { opacity: 0.75; }
 
 /* photo (pearl) */
 .oval {

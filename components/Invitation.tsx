@@ -26,12 +26,12 @@ export default function Invitation() {
 
   // Must run inside the tap handler — phones only allow audio after a user gesture
   const startMusic = () => {
-    audio.current?.play().then(() => setPlaying(true)).catch(() => {});
+    audio.current?.play().then(() => setPlaying(true)).catch(() => { });
   };
   const toggleMusic = () => {
     const a = audio.current;
     if (!a) return;
-    if (a.paused) a.play().then(() => setPlaying(true)).catch(() => {});
+    if (a.paused) a.play().then(() => setPlaying(true)).catch(() => { });
     else { a.pause(); setPlaying(false); }
   };
 
@@ -48,7 +48,7 @@ export default function Invitation() {
         <Countdown />
         <Location />
         <Timeline />
-        <DressCode />
+        {/* <DressCode /> */}
         <Rsvp />
         <footer className="footer">
           <p className="script">{wedding.groom} &amp; {wedding.bride}</p>

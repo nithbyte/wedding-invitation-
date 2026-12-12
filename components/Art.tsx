@@ -94,18 +94,100 @@ export function Corner({ className = "" }: { className?: string }) {
 
 export function Palace() {
   return (
-    <svg viewBox="0 0 240 120" className="palace" aria-hidden>
-      <g fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round">
-        <path d="M10 112 H230" />
-        <path d="M30 112 V62 H210 V112" />
-        <path d="M55 112 V82 A15 16 0 0 1 85 82 V112" />
-        <path d="M155 112 V82 A15 16 0 0 1 185 82 V112" />
-        <path d="M98 112 V72 Q120 48 142 72 V112" strokeWidth="1.4" />
-        <path d="M78 62 Q120 14 162 62 Z" />
-        <path d="M120 26 V12 M116 16 H124" />
-        <path d="M30 62 Q42 40 54 62 M186 62 Q198 40 210 62" />
-        <path d="M42 46 V38 M198 46 V38" />
-        <path d="M22 112 V54 H30 M210 54 H218 V112" />
+    <svg viewBox="0 0 240 190" className="palace" aria-hidden>
+      <g fill="none" stroke="currentColor" strokeWidth="1.05" strokeLinejoin="round" strokeLinecap="round">
+        {/* Base plinths */}
+        <path d="M14 180 H226 V174 H14 Z" />
+        <path d="M18 174 V168 H222 V174" />
+        <path d="M22 168 V162 H218 V168" />
+
+        {/* Central staircase */}
+        <path d="M90 182 H150 V174 H90 Z" fill="var(--pearl)" />
+        <path d="M94 174 L98 162 H142 L146 174" />
+        <path d="M95 170 H145 M96 166 H144" strokeWidth="0.9" />
+
+        {/* Left & Right Mandapam colonnade wings (5 pillars each side) */}
+        <path d="M20 138 H96 M144 138 H220" />
+        <path d="M16 138 L22 132 H94 M146 132 H218 L224 138" />
+        <path d="M24 132 V126 H94 M146 126 H216 V132" />
+        {[26, 42, 58, 74, 88].map((x) => (
+          <g key={`lp-${x}`}>
+            <path d={`M${x} 162 V141`} />
+            <path d={`M${x - 2} 138 L${x} 141 L${x + 2} 138`} />
+          </g>
+        ))}
+        {[152, 166, 182, 198, 214].map((x) => (
+          <g key={`rp-${x}`}>
+            <path d={`M${x} 162 V141`} />
+            <path d={`M${x - 2} 138 L${x} 141 L${x + 2} 138`} />
+          </g>
+        ))}
+
+        {/* Wing parapet kudus & corner domes */}
+        {[34, 54, 74].map((x) => (
+          <path key={`lk-${x}`} d={`M${x - 6} 126 Q${x} 118 ${x + 6} 126`} />
+        ))}
+        {[166, 186, 206].map((x) => (
+          <path key={`rk-${x}`} d={`M${x - 6} 126 Q${x} 118 ${x + 6} 126`} />
+        ))}
+        <path d="M24 126 Q29 114 34 126 M206 126 Q211 114 216 126" />
+        <path d="M29 117 V112 M211 117 V112" />
+
+        {/* Central entrance doorway & overhanging eave */}
+        <path d="M98 162 V126 H142 V162" strokeWidth="1.2" />
+        <rect x="103" y="126" width="34" height="36" fill="currentColor" fillOpacity="0.16" strokeWidth="1.1" />
+        <path d="M88 126 L94 116 H146 L152 126 Z" fill="var(--pearl)" />
+        <path d="M92 116 V111 H148 V116" />
+
+        {/* Gopuram Tier 1 (widest) */}
+        <path d="M64 111 V94 H176 V111" />
+        <path d="M62 94 L68 88 H172 L178 94 Z" />
+        {[72, 82, 92, 148, 158, 168].map((x) => (
+          <path key={`t1-${x}`} d={`M${x} 111 V94`} strokeOpacity="0.7" />
+        ))}
+        <path d="M64 94 Q68 84 74 94 M166 94 Q172 84 176 94" />
+        {/* Central Tier 1 shrine niche */}
+        <rect x="112" y="96" width="16" height="15" fill="currentColor" fillOpacity="0.14" />
+        <path d="M106 96 L112 88 H128 L134 96" />
+
+        {/* Gopuram Tier 2 */}
+        <path d="M72 88 V74 H168 V88" />
+        <path d="M70 74 L76 68 H164 L170 74 Z" />
+        {[82, 92, 100, 140, 148, 158].map((x) => (
+          <path key={`t2-${x}`} d={`M${x} 88 V74`} strokeOpacity="0.7" />
+        ))}
+        <path d="M108 74 L114 66 H126 L132 74" />
+        <rect x="114" y="75" width="12" height="13" fill="currentColor" fillOpacity="0.14" />
+
+        {/* Gopuram Tier 3 */}
+        <path d="M80 68 V55 H160 V68" />
+        <path d="M78 55 L84 49 H156 L162 55 Z" />
+        {[90, 100, 140, 150].map((x) => (
+          <path key={`t3-${x}`} d={`M${x} 68 V55`} strokeOpacity="0.7" />
+        ))}
+        <path d="M110 55 L116 47 H124 L130 55" />
+        <rect x="115" y="56" width="10" height="12" fill="currentColor" fillOpacity="0.14" />
+
+        {/* Gopuram Tier 4 */}
+        <path d="M88 49 V38 H152 V49" />
+        <path d="M86 38 L92 33 H148 L154 38 Z" />
+        {[98, 106, 134, 142].map((x) => (
+          <path key={`t4-${x}`} d={`M${x} 49 V38`} strokeOpacity="0.7" />
+        ))}
+
+        {/* Sala Shikhara barrel-vaulted crown with curved end-horns & central kudu */}
+        <path d="M92 33 Q90 22 96 18 Q98 24 102 24 H138 Q142 24 144 18 Q150 22 148 33" strokeWidth="1.2" />
+        <path d="M95 24 H145" strokeOpacity="0.75" />
+        <path d="M114 33 Q120 20 126 33" />
+        <circle cx="120" cy="27" r="2.2" fill="currentColor" fillOpacity="0.2" />
+
+        {/* 7 Kalasam finials along the crest */}
+        {[101, 107, 113, 120, 127, 133, 139].map((x) => (
+          <g key={`kal-${x}`}>
+            <path d={`M${x} 24 V16`} />
+            <path d={`M${x - 1.6} 19 L${x} 14 L${x + 1.6} 19 Z`} fill="currentColor" stroke="none" />
+          </g>
+        ))}
       </g>
     </svg>
   );

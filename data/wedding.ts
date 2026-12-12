@@ -23,10 +23,10 @@ export const wedding = {
   },
 
   schedule: [
-    { time: "4:00 PM", title: "Guest Arrival", note: "Welcome drinks on the lawn" },
-    { time: "5:00 PM", title: "The Ceremony", note: "Please be seated by 4:45" },
-    { time: "7:00 PM", title: "Dinner", note: "Under the stars" },
-    { time: "9:00 PM", title: "Dancing", note: "Until late" },
+    { time: "7:00 AM", title: "Marriage", note: "Sacred Muhurtham & vows at the temple" },
+    { time: "8:00 AM", title: "Breakfast", note: "Traditional wedding feast served with love" },
+    { time: "10:00 AM", title: "Photo Shoot", note: "Family portraits & candid memories" },
+    { time: "5:00 PM", title: "Reception", note: "Evening dinner, music & celebrations" },
   ],
 
   dressCode: {

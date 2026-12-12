@@ -11,7 +11,7 @@ export default function Hero() {
         <p className="label hero-a">{wedding.invitationLine}</p>
         <h1 className="names">
           <span className="script name hero-b">{wedding.groom}</span>
-          <span className="amp hero-c">&amp;</span>
+          <span className="amp hero-c">weds</span>
           <span className="script name hero-d">{wedding.bride}</span>
         </h1>
         <p className="serif-body hero-e">{wedding.requestLine}</p>
