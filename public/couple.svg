@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9e4ea"/><stop offset=".55" stop-color="#efc9d3"/><stop offset="1" stop-color="#dcd3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#g)"/>
+  <g fill="none" stroke="#b9848f" stroke-width="2" opacity=".55">
+    <circle cx="160" cy="190" r="42"/><path d="M90 380c10-80 50-120 70-120s60 40 70 120"/>
+    <circle cx="245" cy="200" r="38"/><path d="M185 390c10-75 40-112 60-112s52 37 62 112"/>
+  </g>
+  <text x="200" y="455" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#a77682">your photo here</text>
+</svg>
