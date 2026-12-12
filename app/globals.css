@@ -718,18 +718,6 @@ section { position: relative; padding: 72px 28px; text-align: center; }
 }
 .cal-btn:hover { background: var(--ivory); }
 .cal-btn:active { transform: scale(0.97); }
-.cal-ics {
-  font-family: var(--sans);
-  font-size: 10px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--lavender-ink);
-  text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--lavender-ink) 40%, transparent);
-  padding-bottom: 2px;
-  transition: opacity 0.25s;
-}
-.cal-ics:hover { opacity: 0.75; }
 
 /* photo (pearl) */
 .oval {

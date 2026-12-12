@@ -5,51 +5,25 @@ function toUtcStamp(date: Date) {
   return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
 }
 
-function buildCalendarLinks() {
+function buildGoogleCalendarUrl() {
   const start = new Date(wedding.dateISO);
   const end = new Date(start.getTime() + 4 * 60 * 60 * 1000);
-  const startUtc = toUtcStamp(start);
-  const endUtc = toUtcStamp(end);
 
-  const title = `${wedding.groom} & ${wedding.bride}'s Wedding`;
-  const location = `${wedding.venue.name}, ${wedding.venue.address}`;
-  const details = `${wedding.invitationLine} ${wedding.requestLine}\nLocation: ${wedding.venue.mapsUrl}`;
-
-  const googleParams = new URLSearchParams({
+  const params = new URLSearchParams({
     action: "TEMPLATE",
-    text: title,
-    dates: `${startUtc}/${endUtc}`,
-    location,
-    details,
+    text: `${wedding.groom} & ${wedding.bride}'s Wedding`,
+    dates: `${toUtcStamp(start)}/${toUtcStamp(end)}`,
+    location: `${wedding.venue.name}, ${wedding.venue.address}`,
+    details: `${wedding.invitationLine} ${wedding.requestLine}\nLocation: ${wedding.venue.mapsUrl}`,
   });
 
-  const icsLines = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Wedding Invitation//Save the Date//EN",
-    "BEGIN:VEVENT",
-    `UID:${startUtc}-${wedding.groom.toLowerCase()}-${wedding.bride.toLowerCase()}@wedding`,
-    `DTSTAMP:${startUtc}`,
-    `DTSTART:${startUtc}`,
-    `DTEND:${endUtc}`,
-    `SUMMARY:${title}`,
-    `LOCATION:${location}`,
-    `DESCRIPTION:${details.replace(/\n/g, "\\n")}`,
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ].join("\r\n");
-
-  return {
-    googleUrl: `https://calendar.google.com/calendar/render?${googleParams.toString()}`,
-    icsUrl: `data:text/calendar;charset=utf-8,${encodeURIComponent(icsLines)}`,
-    icsFilename: `${wedding.groom.toLowerCase()}-${wedding.bride.toLowerCase()}-wedding.ics`,
-  };
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
 export default function DateStrip() {
   const d = wedding.date;
   const cells = [d.weekday.slice(0, 3), d.day, d.month.slice(0, 3), d.year];
-  const { googleUrl, icsUrl, icsFilename } = buildCalendarLinks();
+  const googleUrl = buildGoogleCalendarUrl();
 
   return (
     <section className="datestrip">
@@ -88,9 +62,6 @@ export default function DateStrip() {
               <line x1="3" y1="10" x2="21" y2="10" />
             </svg>
             <span>Add to Google Calendar</span>
-          </a>
-          <a href={icsUrl} download={icsFilename} className="cal-ics">
-            Apple / Outlook (.ics)
           </a>
         </div>
       </Reveal>
