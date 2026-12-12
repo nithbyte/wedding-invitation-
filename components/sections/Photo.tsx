@@ -19,14 +19,14 @@ interface Particle {
   decay: number;
 }
 
-const CONFETTI_COLORS = [
-  "#f4cdd6",
-  "#eeb9c6",
-  "#c98e9b",
-  "#c9a27c",
-  "#f3dcc6",
-  "#d7b08a",
-];
+const CONFETTI_VARS = [
+  ["--blush", "#F4D9DF"],
+  ["--quartz", "#E9C2CC"],
+  ["--rose", "#B9788A"],
+  ["--gold", "#C9A27C"],
+  ["--champagne", "#EAD7BC"],
+  ["--rose-gold", "#C8958A"],
+] as const;
 
 function drawHeart(
   ctx: CanvasRenderingContext2D,
@@ -81,6 +81,11 @@ export default function Photo() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const styles = getComputedStyle(document.documentElement);
+    const confettiColors = CONFETTI_VARS.map(
+      ([v, fb]) => styles.getPropertyValue(v).trim() || fb
+    );
+
     const originX = ovalRect.left - secRect.left + ovalRect.width / 2;
     const originY = ovalRect.top - secRect.top + ovalRect.height / 2;
 
@@ -93,7 +98,7 @@ export default function Photo() {
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed - 2.2,
         size: 4 + Math.random() * 5,
-        color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+        color: confettiColors[i % confettiColors.length],
         rotation: Math.random() * Math.PI * 2,
         vr: (Math.random() - 0.5) * 0.16,
         isHeart: i % 3 === 0,

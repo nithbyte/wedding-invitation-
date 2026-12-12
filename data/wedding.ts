@@ -12,7 +12,7 @@ export const wedding = {
   invitationLine: "Together with their families",
   requestLine: "request the pleasure of your company at the celebration of their marriage",
 
-  photo: "/couple.svg", // replace with /couple.jpg
+  photo: "/couple.jpg", // replace with /couple.jpg
   photoCaption: "Two hearts, one story",
   scratchPhoto: true,
 

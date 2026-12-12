@@ -42,36 +42,37 @@ export function LinerPattern({ className = "" }: { className?: string }) {
           <path
             d="M18 3 C21 9, 27 12, 18 18 C9 12, 15 9, 18 3 Z"
             fill="none"
-            stroke="#c9a27c"
+            stroke="var(--gold)"
             strokeWidth="0.7"
-            strokeOpacity="0.48"
+            strokeOpacity="0.5"
           />
           <path
             d="M18 33 C21 27, 27 24, 18 18 C9 24, 15 27, 18 33 Z"
             fill="none"
-            stroke="#c9a27c"
+            stroke="var(--gold)"
             strokeWidth="0.7"
-            strokeOpacity="0.48"
+            strokeOpacity="0.5"
           />
           <path
             d="M3 18 C9 15, 12 9, 18 18 C12 27, 9 21, 3 18 Z"
             fill="none"
-            stroke="#c9a27c"
+            stroke="var(--gold)"
             strokeWidth="0.7"
-            strokeOpacity="0.48"
+            strokeOpacity="0.5"
           />
           <path
             d="M33 18 C27 15, 24 9, 18 18 C24 27, 27 21, 33 18 Z"
             fill="none"
-            stroke="#c9a27c"
+            stroke="var(--gold)"
             strokeWidth="0.7"
-            strokeOpacity="0.48"
+            strokeOpacity="0.5"
           />
-          <circle cx="18" cy="18" r="1.6" fill="#c9a27c" fillOpacity="0.55" />
-          <circle cx="0" cy="0" r="1.2" fill="#c9a27c" fillOpacity="0.35" />
-          <circle cx="36" cy="0" r="1.2" fill="#c9a27c" fillOpacity="0.35" />
-          <circle cx="0" cy="36" r="1.2" fill="#c9a27c" fillOpacity="0.35" />
-          <circle cx="36" cy="36" r="1.2" fill="#c9a27c" fillOpacity="0.35" />
+          <circle cx="18" cy="18" r="1.6" fill="var(--g
+          old)" fillOpacity="0.55" />
+          <circle cx="0" cy="0" r="1.2" fill="var(--gold)" fillOpacity="0.35" />
+          <circle cx="36" cy="0" r="1.2" fill="var(--gold)" fillOpacity="0.35" />
+          <circle cx="0" cy="36" r="1.2" fill="var(--gold)" fillOpacity="0.35" />
+          <circle cx="36" cy="36" r="1.2" fill="var(--gold)" fillOpacity="0.35" />
         </pattern>
       </defs>
       <rect width="200" height="150" fill={`url(#${patternId})`} />
@@ -90,13 +91,13 @@ function SealDisc({
     <svg viewBox="0 0 100 100" className="seal-svg" aria-hidden="true">
       <defs>
         <radialGradient id={`${gradPrefix}-wax`} cx="36%" cy="30%" r="75%">
-          <stop offset="0" stopColor="#f8e3d9" />
-          <stop offset="0.45" stopColor="#deb4a3" />
-          <stop offset="1" stopColor="#b78272" />
+          <stop offset="0" stopColor="var(--champagne)" />
+          <stop offset="0.45" stopColor="var(--rose-gold)" />
+          <stop offset="1" stopColor="#A9776B" />
         </radialGradient>
         <radialGradient id={`${gradPrefix}-waxIn`} cx="60%" cy="65%" r="70%">
-          <stop offset="0" stopColor="#ebcbbd" />
-          <stop offset="1" stopColor="#c79787" />
+          <stop offset="0" stopColor="var(--champagne)" />
+          <stop offset="1" stopColor="var(--rose-gold)" />
         </radialGradient>
       </defs>
       <path d={SEAL_PATH} fill={`url(#${gradPrefix}-wax)`} />
@@ -106,7 +107,7 @@ function SealDisc({
         cy="50"
         r="33"
         fill="none"
-        stroke="#faece4"
+        stroke="var(--ivory)"
         strokeOpacity="0.72"
         strokeWidth="1.2"
       />
@@ -115,8 +116,8 @@ function SealDisc({
         cy="50"
         r="29"
         fill="none"
-        stroke="#9f6c5c"
-        strokeOpacity="0.38"
+        stroke="#A9776B"
+        strokeOpacity="0.4"
         strokeWidth="0.7"
       />
       <text x="42.5" y="58" textAnchor="middle" className="seal-letter">
@@ -130,7 +131,7 @@ function SealDisc({
         cy="29"
         rx="13"
         ry="5.5"
-        fill="#fff"
+        fill="var(--ivory)"
         opacity="0.36"
         transform="rotate(-28 37 29)"
       />

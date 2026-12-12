@@ -42,11 +42,21 @@ export default function ScratchReveal({
       ctx.globalCompositeOperation = "source-over";
       ctx.clearRect(0, 0, width, height);
 
+      const styles = getComputedStyle(document.documentElement);
+      const v = (name: string, fallback: string) =>
+        styles.getPropertyValue(name).trim() || fallback;
+
+      const blush = v("--blush", "#F4D9DF");
+      const quartz = v("--quartz", "#E9C2CC");
+      const pearl = v("--pearl", "#FBEEF1");
+      const gold = v("--gold", "#C9A27C");
+      const mauve = v("--mauve", "#9A6473");
+
       // Soft pink pearl gradient base
       const baseGrad = ctx.createLinearGradient(0, 0, width, height);
-      baseGrad.addColorStop(0, "#f7dfe5");
-      baseGrad.addColorStop(0.5, "#efc9d3");
-      baseGrad.addColorStop(1, "#fbeef1");
+      baseGrad.addColorStop(0, blush);
+      baseGrad.addColorStop(0.5, quartz);
+      baseGrad.addColorStop(1, pearl);
       ctx.fillStyle = baseGrad;
       ctx.fillRect(0, 0, width, height);
 
@@ -59,16 +69,16 @@ export default function ScratchReveal({
         height * 0.22,
         width * 0.7
       );
-      glowTop.addColorStop(0, "rgba(255, 255, 255, 0.55)");
-      glowTop.addColorStop(1, "rgba(255, 255, 255, 0)");
+      glowTop.addColorStop(0, "rgba(255, 250, 248, 0.55)");
+      glowTop.addColorStop(1, "rgba(255, 250, 248, 0)");
       ctx.fillStyle = glowTop;
       ctx.fillRect(0, 0, width, height);
 
       const shimmer = ctx.createLinearGradient(0, height * 0.15, width, height * 0.85);
-      shimmer.addColorStop(0, "rgba(255, 255, 255, 0)");
-      shimmer.addColorStop(0.45, "rgba(255, 250, 250, 0.36)");
-      shimmer.addColorStop(0.55, "rgba(255, 240, 245, 0.22)");
-      shimmer.addColorStop(1, "rgba(255, 255, 255, 0)");
+      shimmer.addColorStop(0, "rgba(255, 250, 248, 0)");
+      shimmer.addColorStop(0.45, "rgba(255, 250, 248, 0.38)");
+      shimmer.addColorStop(0.55, "rgba(251, 238, 241, 0.24)");
+      shimmer.addColorStop(1, "rgba(255, 250, 248, 0)");
       ctx.fillStyle = shimmer;
       ctx.fillRect(0, 0, width, height);
 
@@ -84,8 +94,9 @@ export default function ScratchReveal({
         0,
         Math.PI * 2
       );
-      ctx.strokeStyle = "rgba(201, 162, 124, 0.75)";
-      ctx.lineWidth = 1.25;
+      ctx.globalAlpha = 0.6;
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 1;
       ctx.stroke();
       ctx.restore();
 
@@ -113,18 +124,15 @@ export default function ScratchReveal({
         hy + hs * 0.7
       );
       ctx.closePath();
-      ctx.fillStyle = "#c9a27c";
+      ctx.fillStyle = gold;
       ctx.fill();
       ctx.restore();
 
       // Script prompt text ("Scratch to reveal")
-      const resolvedScript = getComputedStyle(document.documentElement)
-        .getPropertyValue("--font-script")
-        .trim();
-      const fontFamily = resolvedScript || '"Great Vibes", cursive';
+      const resolvedScript = v("--font-script", '"Great Vibes", cursive');
       ctx.save();
-      ctx.font = `400 24px ${fontFamily}`;
-      ctx.fillStyle = "#a8707e";
+      ctx.font = `400 24px ${resolvedScript}`;
+      ctx.fillStyle = mauve;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("Scratch to reveal", width / 2, height / 2 + 16);
