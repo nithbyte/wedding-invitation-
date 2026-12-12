@@ -1,9 +1,9 @@
 // ✏️ Edit everything about the wedding here — no other file needs to change.
 
 export const wedding = {
-  groom: "Zayn",
-  bride: "Nora",
-  monogram: ["Z", "N"] as const,
+  groom: "Ram",
+  bride: "Nila",
+  monogram: ["R", "N"] as const,
 
   // Used by the countdown (include your timezone offset)
   dateISO: "2027-02-14T17:00:00+05:30",
@@ -14,11 +14,12 @@ export const wedding = {
 
   photo: "/couple.svg", // replace with /couple.jpg
   photoCaption: "Two hearts, one story",
+  scratchPhoto: true,
 
   venue: {
-    name: "Grand Palace Hall",
-    address: "Lake Road, Udaipur, Rajasthan",
-    mapsUrl: "https://maps.google.com/?q=Udaipur+City+Palace",
+    name: "Thirumalai kovil",
+    address: "Tenkasi, TamilNadu",
+    mapsUrl: "https://www.google.com/maps/place/Thirumalai+Kumaraswamy+Temple/@9.0360018,77.2256062,17z/data=!4m16!1m9!3m8!1s0x3b0680c38527f187:0xe22e35dcb475df1c!2sThirumalai+Kumaraswamy+Temple!8m2!3d9.0360018!4d77.2256062!9m1!1b1!16s%2Fm%2F047dm0j!3m5!1s0x3b0680c38527f187:0xe22e35dcb475df1c!8m2!3d9.0360018!4d77.2256062!16s%2Fm%2F047dm0j?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
   },
 
   schedule: [
