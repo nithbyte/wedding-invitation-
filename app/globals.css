@@ -1030,8 +1030,6 @@ section {
   will-change: transform;
 }
 
-}
-
 @keyframes fall {
   0% {
     transform: translate3d(0, 0, 0) rotate(0deg);
